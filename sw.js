@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cumple-mariela-v1';
+const CACHE_NAME = 'cumple-mariela-v2';
 const urlsToCache = [
   './',
   './index.html',
