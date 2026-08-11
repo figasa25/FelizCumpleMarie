@@ -246,10 +246,10 @@
               <div class="comic-bubble purple" style="top:10px;left:10px;transform:rotate(-4deg);">FUN!</div>
             </div>
             <div class="comic-panel panel-4">
-              <div style="font-family:'Comic Sans MS',cursive;font-size:clamp(0.9rem,2.5vw,1.1rem);color:#333;text-align:center;line-height:1.5;font-weight:700;">💬 ¡Tu equipo te desea el Muy Feliz Cumpleaños!!!!</div>
+              <div style="font-family:'Comic Sans MS',cursive;font-size:clamp(0.9rem,2.5vw,1.1rem);color:#333;text-align:center;line-height:1.5;font-weight:700;">💬 ¡Tu equipo te desea Muy Feliz Cumpleaños!!!!</div>
             </div>
           </div>
-          <div class="comic-text" id="comicText">"Mariela hoy celebramos el cumple de una Gran Lider!! Gracias por tu dedicacion y por dejarnos ser parte de tu vida."</div>
+          <div class="comic-text" id="comicText" style="display:none;">"Mariela hoy celebramos el cumple de una Gran Lider!! Gracias por tu dedicacion y por dejarnos ser parte de tu vida."</div>
         </div>
         <div class="comic-nav">
           <button class="comic-btn" id="prevBtn" onclick="changePage(-1)" style="visibility:hidden;">◀ ANTERIOR</button>
@@ -405,7 +405,7 @@
 
     // COMIC NAV
     const pages = [
-      {text: '"Marie!!!! desde Tarariras a todo el Multiverso Cyberiano. Hoy Celebramos el cumple de nuestra Jefa que sin proponerselo se sabe que es muuuuuuucho mas que eso. Gracias por brindarte a nosotros cada día, codo a codo somos mucho mas que dos....porque somos tres jajajaj"', banner: '💬 ¡Tu equipo te desea el Muy Feliz Cumpleaños!!!!'},
+      {text: '"Marie!!!! desde Tarariras a todo el Multiverso Cyberiano. Hoy Celebramos el cumple de nuestra Jefa que sin proponerselo se sabe que es muuuuuuucho mas que eso. Gracias por brindarte a nosotros cada día, codo a codo somos mucho mas que dos....porque somos tres jajajaj"', banner: '💬 ¡Tu equipo te desea Muy Feliz Cumpleaños!!!!'},
       {text: '"Desde 1970 a hoy, creciendo, aprendiendo. Y si este fuera mi último poema, insumiso y triste, raído pero entero, tan solo una palabra escribiría: compañero"', banner: '💬 ¡De Tarariras al mundo, siempre juntos!'},
       {text: '"¡Te queremos mucho, Mariela! Disfrutá tu día al máximo. 🎂🎉💖"', banner: '💬 ¡El mejor equipo del Multiverso Cyberiano!'}
     ];
@@ -414,11 +414,17 @@
     function changePage(dir){
       currentPage = Math.max(0,Math.min(pages.length-1,currentPage+dir));
       const textEl = document.getElementById('comicText');
-      textEl.style.animation = 'none';
-      textEl.offsetHeight;
-      textEl.textContent = pages[currentPage].text;
-      textEl.style.animation = 'textPop 0.5s ease';
       const bannerEl = document.getElementById('comicBanner');
+      // Ocultar texto grande en página 0, mostrar en 1 y 2
+      if(currentPage === 0){
+        textEl.style.display = 'none';
+      } else {
+        textEl.style.display = 'block';
+        textEl.style.animation = 'none';
+        textEl.offsetHeight;
+        textEl.textContent = pages[currentPage].text;
+        textEl.style.animation = 'textPop 0.5s ease';
+      }
       if(bannerEl && pages[currentPage].banner){
         bannerEl.style.animation = 'none';
         bannerEl.offsetHeight;
