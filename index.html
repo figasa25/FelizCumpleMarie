@@ -143,7 +143,18 @@
     .frame-overlay .corner.tr{top:12px;right:12px;border-left:none;border-bottom:none;}
     .frame-overlay .corner.bl{bottom:12px;left:12px;border-right:none;border-top:none;}
     .frame-overlay .corner.br{bottom:12px;right:12px;border-left:none;border-top:none;}
-    .frame-overlay .age-badge{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ff6b8a,#c084fc);color:#fff;font-family:'Bangers',cursive;font-size:clamp(1.4rem,5vw,2rem);padding:4px 20px;border-radius:30px;border:3px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,0.3);text-shadow:1px 1px 0 rgba(0,0,0,0.3);}
+    .frame-overlay .age-badge{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ff6b8a,#c084fc,#ff6b8a);background-size:200% 200%;color:#fff;font-family:'Bangers',cursive;font-size:clamp(1.4rem,5vw,2rem);padding:6px 24px;border-radius:30px;border:3px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,0.3),0 0 20px rgba(255,107,138,0.5);text-shadow:2px 2px 0 rgba(0,0,0,0.4);animation:badgePulse 2s ease-in-out infinite,badgeShine 3s linear infinite;}
+    @keyframes badgePulse{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.08);}}
+    @keyframes badgeShine{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+    .frame-overlay .cake-left{position:absolute;bottom:60px;left:12px;font-size:clamp(2rem,6vw,3rem);animation:cakeBounce 1.5s ease-in-out infinite;filter:drop-shadow(2px 2px 2px rgba(0,0,0,0.3));z-index:10;}
+    .frame-overlay .cake-right{position:absolute;bottom:60px;right:12px;font-size:clamp(2rem,6vw,3rem);animation:cakeBounce 1.5s ease-in-out infinite 0.3s;filter:drop-shadow(2px 2px 2px rgba(0,0,0,0.3));z-index:10;}
+    @keyframes cakeBounce{0%,100%{transform:translateY(0) rotate(-5deg);}50%{transform:translateY(-8px) rotate(5deg);}}
+    .frame-overlay .confetti-corner{position:absolute;font-size:clamp(1rem,3vw,1.5rem);animation:confettiSpin 3s linear infinite;z-index:10;}
+    .frame-overlay .confetti-corner.tl{top:70px;left:10px;animation-delay:0s;}
+    .frame-overlay .confetti-corner.tr{top:70px;right:10px;animation-delay:0.5s;}
+    .frame-overlay .confetti-corner.bl{bottom:70px;left:10px;animation-delay:1s;}
+    .frame-overlay .confetti-corner.br{bottom:70px;right:10px;animation-delay:1.5s;}
+    @keyframes confettiSpin{0%{transform:rotate(0deg) scale(1);}50%{transform:rotate(180deg) scale(1.2);}100%{transform:rotate(360deg) scale(1);}}
     .frame-overlay .bottom-text{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-family:'Bangers',cursive;font-size:clamp(1.2rem,4vw,1.8rem);color:#ffeb3b;text-shadow:2px 2px 0 #000,0 0 10px rgba(255,235,59,0.5);padding:0 20px;}
 
     .outside-text{font-family:'Comic Sans MS',cursive;color:#d8a7ca;font-size:clamp(1rem,3.5vw,1.3rem);text-align:center;margin:8px 0 4px;text-shadow:0 2px 4px rgba(0,0,0,0.5);}
@@ -277,6 +288,12 @@
             <div class="corner bl"></div>
             <div class="corner br"></div>
             <div class="age-badge">🎂 <span id="ageDisplay">56</span> 🎂</div>
+            <div class="cake-left">🎂</div>
+            <div class="cake-right">🎂</div>
+            <div class="confetti-corner tl">🎊</div>
+            <div class="confetti-corner tr">🎉</div>
+            <div class="confetti-corner bl">✨</div>
+            <div class="confetti-corner br">🎈</div>
             <div class="bottom-text">¡Sonreí, Mariela!</div>
           </div>
         </div>
@@ -486,43 +503,168 @@
       ctxCam.beginPath();ctxCam.moveTo(m,h-m-cs);ctxCam.lineTo(m,h-m);ctxCam.lineTo(m+cs,h-m);ctxCam.stroke();
       ctxCam.beginPath();ctxCam.moveTo(w-m,h-m-cs);ctxCam.lineTo(w-m,h-m);ctxCam.lineTo(w-m-cs,h-m);ctxCam.stroke();
 
-      // Badge edad arriba al centro
-      ctxCam.fillStyle = '#ff6b8a';
-      ctxCam.beginPath();ctxCam.roundRect(w/2-70,20,140,48,24);ctxCam.fill();
-      ctxCam.strokeStyle = '#000';ctxCam.lineWidth = 3;ctxCam.stroke();
-      ctxCam.font = 'bold 30px "Bangers",cursive';
+      // === BADGE EDAD ANIMADO ===
+      const badgeW = 160, badgeH = 56, badgeX = w/2 - badgeW/2, badgeY = 16;
+      // Fondo degradado del badge
+      const grad = ctxCam.createLinearGradient(badgeX, badgeY, badgeX + badgeW, badgeY + badgeH);
+      grad.addColorStop(0, '#ff6b8a');
+      grad.addColorStop(0.5, '#c084fc');
+      grad.addColorStop(1, '#ff6b8a');
+      ctxCam.fillStyle = grad;
+      ctxCam.beginPath(); ctxCam.roundRect(badgeX, badgeY, badgeW, badgeH, 28); ctxCam.fill();
+      // Borde del badge
+      ctxCam.strokeStyle = '#000'; ctxCam.lineWidth = 4; ctxCam.stroke();
+      // Brillo del badge
+      ctxCam.fillStyle = 'rgba(255,255,255,0.25)';
+      ctxCam.beginPath(); ctxCam.roundRect(badgeX + 4, badgeY + 4, badgeW - 8, badgeH/2 - 4, 20); ctxCam.fill();
+      // Texto del badge
+      ctxCam.font = 'bold 32px "Bangers",cursive';
       ctxCam.fillStyle = '#fff';
       ctxCam.textAlign = 'center';
-      ctxCam.fillText('🎂 ' + EDAD_MARIELA + ' 🎂', w/2, 52);
-
-      // Texto grande abajo
-      ctxCam.font = 'bold 48px "Bangers",cursive';
-      ctxCam.fillStyle = '#ffeb3b';
-      ctxCam.shadowColor = 'rgba(0,0,0,0.9)';
-      ctxCam.shadowBlur = 12;
-      ctxCam.fillText('MUY FELIZ CUMPLE!!!', w/2, h-50);
+      ctxCam.shadowColor = 'rgba(0,0,0,0.6)'; ctxCam.shadowBlur = 4;
+      ctxCam.fillText('🎂 ' + EDAD_MARIELA + ' 🎂', w/2, badgeY + 38);
       ctxCam.shadowBlur = 0;
 
-      // TEXTO EN ESQUINA: "Feliz Cumple!!! 56!!!"
-      ctxCam.font = 'bold 36px "Bangers",cursive';
+      // === TORTAS CON VELAS EN LAS ESQUINAS INFERIORES ===
+      function drawCake(cx, cy, scale) {
+        ctxCam.save();
+        ctxCam.translate(cx, cy);
+        ctxCam.scale(scale, scale);
+        // Base de la torta
+        ctxCam.fillStyle = '#8B4513';
+        ctxCam.fillRect(-30, 0, 60, 25);
+        ctxCam.strokeStyle = '#5D2E0C'; ctxCam.lineWidth = 2;
+        ctxCam.strokeRect(-30, 0, 60, 25);
+        // Capa de crema
+        ctxCam.fillStyle = '#FFB6C1';
+        ctxCam.fillRect(-32, -8, 64, 10);
+        ctxCam.strokeStyle = '#FF69B4'; ctxCam.lineWidth = 1;
+        ctxCam.strokeRect(-32, -8, 64, 10);
+        // Vela 1
+        ctxCam.fillStyle = '#FF4500';
+        ctxCam.fillRect(-15, -28, 6, 20);
+        ctxCam.fillStyle = '#FFD700';
+        ctxCam.beginPath(); ctxCam.arc(-12, -32, 5, 0, Math.PI*2); ctxCam.fill();
+        ctxCam.fillStyle = '#FF8C00';
+        ctxCam.beginPath(); ctxCam.arc(-12, -32, 3, 0, Math.PI*2); ctxCam.fill();
+        // Vela 2
+        ctxCam.fillStyle = '#FF4500';
+        ctxCam.fillRect(9, -28, 6, 20);
+        ctxCam.fillStyle = '#FFD700';
+        ctxCam.beginPath(); ctxCam.arc(12, -32, 5, 0, Math.PI*2); ctxCam.fill();
+        ctxCam.fillStyle = '#FF8C00';
+        ctxCam.beginPath(); ctxCam.arc(12, -32, 3, 0, Math.PI*2); ctxCam.fill();
+        // Vela 3 (centro)
+        ctxCam.fillStyle = '#FF4500';
+        ctxCam.fillRect(-3, -32, 6, 24);
+        ctxCam.fillStyle = '#FFD700';
+        ctxCam.beginPath(); ctxCam.arc(0, -36, 5, 0, Math.PI*2); ctxCam.fill();
+        ctxCam.fillStyle = '#FF8C00';
+        ctxCam.beginPath(); ctxCam.arc(0, -36, 3, 0, Math.PI*2); ctxCam.fill();
+        ctxCam.restore();
+      }
+      drawCake(m + 50, h - m - 10, 0.7);
+      drawCake(w - m - 50, h - m - 10, 0.7);
+
+      // === SERPENTINAS EN LAS ESQUINAS SUPERIORES ===
+      function drawSerpentina(sx, sy, color) {
+        ctxCam.save();
+        ctxCam.translate(sx, sy);
+        ctxCam.strokeStyle = color;
+        ctxCam.lineWidth = 4;
+        ctxCam.beginPath();
+        for(let i=0; i<5; i++) {
+          ctxCam.moveTo(i*12, 0);
+          ctxCam.quadraticCurveTo(i*12 + 6, -15, i*12 + 12, 0);
+        }
+        ctxCam.stroke();
+        ctxCam.restore();
+      }
+      drawSerpentina(m, m + 20, '#ff6b8a');
+      drawSerpentina(w - m - 60, m + 20, '#c084fc');
+
+      // === TEXTO GRANDE ABAJO CON EFECTO 3D ===
+      ctxCam.font = 'bold 52px "Bangers",cursive';
+      ctxCam.textAlign = 'center';
+      // Sombra 3D
+      ctxCam.fillStyle = 'rgba(0,0,0,0.5)';
+      ctxCam.fillText('MUY FELIZ CUMPLE!!!', w/2 + 3, h - 47);
+      // Texto principal
       ctxCam.fillStyle = '#ffeb3b';
-      ctxCam.shadowColor = 'rgba(0,0,0,0.9)';
-      ctxCam.shadowBlur = 8;
+      ctxCam.shadowColor = 'rgba(0,0,0,0.8)';
+      ctxCam.shadowBlur = 15;
+      ctxCam.fillText('MUY FELIZ CUMPLE!!!', w/2, h - 50);
+      ctxCam.shadowBlur = 0;
+
+      // === TEXTO EN ESQUINA DERECHA INFERIOR: "Feliz Cumple!!! 56!!!" ===
+      ctxCam.font = 'bold 38px "Bangers",cursive';
       ctxCam.textAlign = 'right';
-      ctxCam.fillText('Feliz Cumple!!! ' + EDAD_MARIELA + '!!!', w - m - 10, h - m - 80);
+      // Sombra
+      ctxCam.fillStyle = 'rgba(0,0,0,0.6)';
+      ctxCam.fillText('Feliz Cumple!!! ' + EDAD_MARIELA + '!!!', w - m - 8, h - m - 90);
+      // Texto
+      ctxCam.fillStyle = '#ffeb3b';
+      ctxCam.shadowColor = 'rgba(0,0,0,0.7)'; ctxCam.shadowBlur = 10;
+      ctxCam.fillText('Feliz Cumple!!! ' + EDAD_MARIELA + '!!!', w - m - 10, h - m - 92);
       ctxCam.shadowBlur = 0;
       ctxCam.textAlign = 'center';
 
-      // Confeti
-      const confetiColors = ['#ff6b8a','#c084fc','#ffb6c1','#ffeb3b','#f472b6'];
-      for(let i=0;i<50;i++){
+      // === CONFETI PROFESIONAL ===
+      const confetiColors = ['#ff6b8a','#c084fc','#ffb6c1','#ffeb3b','#f472b6','#a78bfa','#38a169'];
+      for(let i=0;i<80;i++){
+        const cx = Math.random() < 0.5 ? m + Math.random()*100 : w - m - Math.random()*100;
+        const cy = Math.random() < 0.5 ? m + Math.random()*80 : h - m - Math.random()*120;
+        const size = Math.random()*6 + 3;
+        const shape = Math.random();
         ctxCam.fillStyle = confetiColors[Math.floor(Math.random()*confetiColors.length)];
-        ctxCam.beginPath();
-        const px = Math.random()<0.5 ? Math.random()*120 : w - Math.random()*120;
-        const py = Math.random()<0.5 ? Math.random()*120 : h - Math.random()*120;
-        ctxCam.arc(px,py,Math.random()*5+2,0,Math.PI*2);
-        ctxCam.fill();
+        ctxCam.save();
+        ctxCam.translate(cx, cy);
+        ctxCam.rotate(Math.random()*Math.PI*2);
+        if(shape < 0.33){
+          // Círculo
+          ctxCam.beginPath(); ctxCam.arc(0,0,size,0,Math.PI*2); ctxCam.fill();
+        } else if(shape < 0.66){
+          // Rectángulo
+          ctxCam.fillRect(-size, -size/2, size*2, size);
+        } else {
+          // Estrella
+          ctxCam.beginPath();
+          for(let s=0;s<5;s++){
+            ctxCam.lineTo(Math.cos((18+s*72)/180*Math.PI)*size, -Math.sin((18+s*72)/180*Math.PI)*size);
+            ctxCam.lineTo(Math.cos((54+s*72)/180*Math.PI)*size/2, -Math.sin((54+s*72)/180*Math.PI)*size/2);
+          }
+          ctxCam.closePath(); ctxCam.fill();
+        }
+        ctxCam.restore();
       }
+
+      // === BURBUJA DE DIÁLOGO ESTILO CÓMIC ===
+      function drawBubble(bx, by, text) {
+        ctxCam.save();
+        ctxCam.translate(bx, by);
+        ctxCam.rotate(-5 * Math.PI/180);
+        // Fondo burbuja
+        ctxCam.fillStyle = '#fff';
+        ctxCam.strokeStyle = '#000';
+        ctxCam.lineWidth = 3;
+        ctxCam.beginPath();
+        ctxCam.ellipse(0, 0, 70, 30, 0, 0, Math.PI*2);
+        ctxCam.fill(); ctxCam.stroke();
+        // Cola de la burbuja
+        ctxCam.beginPath();
+        ctxCam.moveTo(-20, 25);
+        ctxCam.lineTo(-35, 45);
+        ctxCam.lineTo(-5, 30);
+        ctxCam.fill(); ctxCam.stroke();
+        // Texto
+        ctxCam.font = 'bold 18px "Bangers",cursive';
+        ctxCam.fillStyle = '#d6336c';
+        ctxCam.textAlign = 'center';
+        ctxCam.fillText(text, 0, 6);
+        ctxCam.restore();
+      }
+      drawBubble(w - m - 90, m + 90, '¡FELIZ!');
+      drawBubble(m + 90, m + 90, '¡CUMPLE!');
 
       const dataUrl = canvasCam.toDataURL('image/png');
       document.getElementById('photoImg').src = dataUrl;
