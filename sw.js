@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cumple-mariela-v2';
+const CACHE_NAME = 'cumple-mariela-v5';
 const urlsToCache = [
   './',
   './index.html',
@@ -6,8 +6,10 @@ const urlsToCache = [
   './photos/foto1.jpg',
   './photos/foto2.jpg',
   './photos/foto3.jpg',
+  './photos/foto4.jpg',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './audio/cancion.mp3'
 ];
 
 self.addEventListener('install', e => {
