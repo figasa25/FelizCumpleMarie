@@ -1,0 +1,23 @@
+{
+  "name": "¡Feliz Cumple Mariela!",
+  "short_name": "Cumple Mariela",
+  "description": "Sorpresa de cumpleaños para Mariela",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#1a0b1a",
+  "theme_color": "#2d1b36",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
